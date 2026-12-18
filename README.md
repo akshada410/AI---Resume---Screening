@@ -1,5 +1,9 @@
 # AI Resume Screening & Smart Candidate Ranking System
 
+**Live Demo:** https://ai-resume-screening-yyf0.onrender.com
+
+> Hosted on Render's free tier, so the first load after inactivity can take up to ~50 seconds.
+
 A Flask app that lets a recruiter post a job, upload resumes (PDF/DOCX),
 and automatically parses, scores, and ranks candidates — combining
 rule-based ATS scoring with three classic algorithm families and
