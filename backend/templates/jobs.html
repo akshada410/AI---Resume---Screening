@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Jobs - ResumeAI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3>Jobs</h3>
+  <a href="{{ url_for('upload.new_job') }}" class="btn btn-accent">+ New Job</a>
+</div>
+
+<div class="row g-3">
+  {% for job in jobs %}
+  <div class="col-md-6 col-lg-4">
+    <div class="glass-card h-100">
+      <h5>{{ job.title }}</h5>
+      <p style="color: var(--text-dim); font-size: 0.9rem;">{{ job.description[:120] }}{% if job.description|length > 120 %}...{% endif %}</p>
+      <div class="mb-2">
+        {% for skill in job.get_required_skills()[:6] %}
+        <span class="badge bg-secondary">{{ skill }}</span>
+        {% endfor %}
+      </div>
+      <p style="color: var(--text-dim); font-size: 0.85rem;">
+        {{ job.candidates|length }} candidate(s) &middot; Headcount: {{ job.headcount }}
+      </p>
+      <div class="d-flex gap-2 mt-3">
+        <a href="{{ url_for('upload.upload_resumes', job_id=job.id) }}" class="btn btn-sm btn-outline-light">Upload Resumes</a>
+        <a href="{{ url_for('ranking.job_ranking', job_id=job.id) }}" class="btn btn-sm btn-accent">Ranking</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p style="color: var(--text-dim);">No jobs yet. <a href="{{ url_for('upload.new_job') }}">Create one</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

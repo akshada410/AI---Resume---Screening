@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Analytics - ResumeAI{% endblock %}
+{% block content %}
+<h3 class="mb-4">Analytics</h3>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="glass-card">
+      <h6>Resume Score Distribution</h6>
+      <canvas id="scoreChart"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="glass-card">
+      <h6>Top Skills</h6>
+      <canvas id="skillsChart"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="glass-card">
+      <h6>Experience Distribution</h6>
+      <canvas id="expChart"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="glass-card">
+      <h6>Shortlisted vs Rejected vs Pending</h6>
+      <canvas id="statusChart"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

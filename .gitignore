@@ -1,0 +1,28 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets & local config
+.env
+
+# Database (auto-created on first run)
+instance/
+*.db
+*.sqlite3
+
+# Uploaded resumes (personal data) - keep folders only
+backend/static/uploads/resumes/*
+backend/static/uploads/job_descriptions/*
+!backend/static/uploads/resumes/.gitkeep
+!backend/static/uploads/job_descriptions/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

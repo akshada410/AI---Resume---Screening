@@ -1,0 +1,189 @@
+:root {
+  --bg: #0f1117;
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --text: #e8e9ee;
+  --text-dim: #9a9db0;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: radial-gradient(circle at top left, #1b1f2e, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; }
+
+.glass-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+}
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 1px solid var(--panel-border);
+  padding: 1.5rem 1rem;
+  position: fixed;
+}
+
+.sidebar .brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 2rem;
+  display: block;
+}
+
+.sidebar a.nav-link {
+  color: var(--text-dim);
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.sidebar a.nav-link:hover,
+.sidebar a.nav-link.active {
+  background: rgba(124, 92, 255, 0.15);
+  color: var(--text);
+}
+
+.main-content {
+  margin-left: 240px;
+  padding: 2rem;
+}
+
+.stat-card {
+  border-radius: 16px;
+  padding: 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+}
+
+.stat-card .value {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.badge-pending { background: var(--warning); color: #1a1300; }
+.badge-shortlisted { background: var(--success); color: #05270f; }
+.badge-rejected { background: var(--danger); color: #2a0505; }
+
+.btn-accent {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  color: #0b0c10;
+  font-weight: 600;
+}
+
+.btn-accent:hover { opacity: 0.9; color: #0b0c10; }
+
+.table-dark-custom {
+  background: transparent;
+  color: var(--text);
+}
+
+.table-dark-custom th {
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.table-dark-custom td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.landing-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.landing-hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 4rem auto;
+}
+
+.score-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.score-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.roadmap-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(124, 92, 255, 0.3);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  margin: 0.2rem;
+  font-size: 0.85rem;
+}
+
+.candidate-name-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.skill-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin: 0.15rem;
+}
+
+.skill-matched {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.skill-missing {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.skill-extra {
+  background: rgba(154, 157, 176, 0.15);
+  color: var(--text-dim);
+  border: 1px solid rgba(154, 157, 176, 0.3);
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}New Job - ResumeAI{% endblock %}
+{% block content %}
+<h3 class="mb-4">Create a New Job</h3>
+
+<div class="glass-card" style="max-width: 640px;">
+  <form method="POST" action="{{ url_for('upload.new_job') }}">
+    <div class="mb-3">
+      <label class="form-label">Job Title</label>
+      <input type="text" name="title" class="form-control" placeholder="e.g. Backend Engineer" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Job Description</label>
+      <textarea name="description" class="form-control" rows="5" placeholder="Paste the job description here..." required></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Required Skills (comma-separated, in priority order)</label>
+      <input type="text" name="required_skills" class="form-control" placeholder="python, flask, sql, docker">
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Min. Experience (years)</label>
+        <input type="number" step="0.5" min="0" name="min_experience" class="form-control" value="0">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Headcount</label>
+        <input type="number" min="1" name="headcount" class="form-control" value="1">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Team Budget (units)</label>
+        <input type="number" min="1" name="budget_units" class="form-control" value="100">
+      </div>
+    </div>
+    <p style="color: var(--text-dim); font-size: 0.85rem;">
+      Budget units feed the optimal-team (dynamic programming / knapsack) algorithm on the
+      Ranking page — each candidate "costs" units roughly proportional to their experience.
+    </p>
+    <button type="submit" class="btn btn-accent">Create Job</button>
+  </form>
+</div>
+{% endblock %}

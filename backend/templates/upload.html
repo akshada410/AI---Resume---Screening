@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Upload Resumes - ResumeAI{% endblock %}
+{% block content %}
+<h3 class="mb-1">Upload Resumes</h3>
+<p style="color: var(--text-dim);">for job: <strong>{{ job.title }}</strong></p>
+
+<div class="glass-card" style="max-width: 640px;">
+  <form method="POST" action="{{ url_for('upload.upload_resumes', job_id=job.id) }}" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">Resume files (PDF or DOCX, multiple allowed)</label>
+      <input type="file" name="resumes" class="form-control" accept=".pdf,.docx" multiple required>
+    </div>
+    <button type="submit" class="btn btn-accent">Upload & Score</button>
+  </form>
+</div>
+
+<div class="mt-4">
+  <a href="{{ url_for('ranking.job_ranking', job_id=job.id) }}" style="color: var(--accent-2);">
+    View current ranking for this job &rarr;
+  </a>
+</div>
+{% endblock %}
